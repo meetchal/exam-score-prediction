@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dataset Overview</title>
+    <style>
+        h1 {
+            margin-top: 15px;
+        }
+
+        body {
+            font-family: Calibri, serif;
+            background-color: steelblue;
+        }
+
+        .container {
+            width: 650px;
+            margin: 80px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: left;
+            overflow: visible;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 20%;
+            padding: 6px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            width: 10%;
+            font-size: 12px;
+        }
+        img{
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button type="button" onclick="window.location.href='{{ url_for('home') }}'">Back</button>
+        <h1>Dataset Overview</h1>
+        <p>Basic statistics of the data the model was trained with.</p>
+        <p>Number of students in the dataset: <strong>{{ student_count }}</strong></p>
+        <p>Average study hours: <strong>{{ avg_study_hrs }}</strong></p>
+        <p>Standard deviation of the study hours: <strong>{{ std_studyhrs }}</strong></p>
+        <p>Average final score: <strong>{{ avg_final_score }}</strong></p>
+        <p>Percentage of students with part-time jobs: <strong>{{ part_time_percentage }}%</strong></p>
+        <img src="{{ url_for('static', filename='final_score_distribution_' + job_filter + '.png') }}" alt="">
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label>Filter by part-time job status:</label>
+            <label>
+                <select name="job_filter">
+                    <option value="all" {% if job_filter == "all" %}selected{% endif %}>All students</option>
+                    <option value="yes" {% if job_filter == "yes" %}selected{% endif %}>Has part-time job</option>
+                    <option value="no" {% if job_filter == "no" %}selected{% endif %}>No part-time job</option>
+                </select>
+            </label>
+            <button type="submit">Apply Filter</button>
+        </form>
+
+
+    </div>
+
+</body>
+</html>

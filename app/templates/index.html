@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Student Score Predictor</title>
+
+    <style>
+        h1 {
+            margin-top: 0;
+        }
+
+        body {
+            font-family: Calibri, serif;
+            background-color: steelblue;
+        }
+
+        .container {
+            width: 420px;
+            margin: 80px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 20%;
+            padding: 6px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+        }
+        .importance-link{
+            display: block;
+            margin-top: 15px;
+        }
+        .model-metrics-link{
+            display: block;
+            margin-top: 15px;
+        }
+        .clear-btn{
+            margin-top: 10px;
+            padding: 5px 10px;
+            width: 15%;
+            font-size: 16px;
+        }
+        .data-overview-link{
+            display: block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Student Score Predictor </h1>
+
+
+        <p>Please enter your study habits and information for your final exam score prediction.</p>
+
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Study hours/day:</label>
+            <label>
+                <input name="study_hrs" type="number" step="0.5" value="{{ study_hrs or '' }}" required>
+                {% if error_study %}
+                <span style="color: red; font-size: 12px;">{{ error_study }}</span>
+                {% endif %}
+            </label>
+
+
+            <label>Social media hours/day:</label>
+            <label>
+                <input name="social_media_hrs" type="number" step="0.5" value="{{ social_media_hrs or '' }}" required>
+                {% if error_social %}
+                <span style="color: red; font-size: 12px;">{{ error_social }}</span>
+                {% endif %}
+            </label>
+
+
+            <label>Sleep hours per day:</label>
+            <label>
+                <input name="sleep_hrs" type="number" step="1" value="{{ sleep_hrs or '' }}" required>
+                {% if error_sleep %}
+                <span style="color: red; font-size: 12px;">{{ error_sleep }}</span>
+                {% endif %}
+            </label>
+
+
+            <label>Attendance percentage %:</label>
+            <label>
+                <input name="attendance_percent" type="number" step="1" value="{{ attendance_percent or '' }}" required>
+                {% if error_attendance %}
+                <span style="color: red; font-size: 12px;">{{ error_attendance }}</span>
+                {% endif %}
+            </label>
+
+
+            <label>Part-time job (1 = yes, 0 = no):</label>
+            <label>
+                <input name="prt_time_job" type="number" step="1" value="{{ prt_time_job or '' }}" required>
+                {% if error_job %}
+                <span style="color: red; font-size: 12px;">{{ error_job }}</span>
+                {% endif %}
+            </label>
+
+
+            <button type="submit">Predict Final Score</button>
+
+        </form>
+
+        {% if prediction %}
+            <h2>Predicted exam score: {{ prediction }}</h2>
+            <p>*This prediction is an estimate based on behavioral inputs and should be used as a decision-support tool, not a definitive outcome.</p>
+            <button type="button" class="clear-btn" onclick="window.location.href='{{ url_for('home') }}'">Reset</button>
+
+        {% endif %}
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <a href="{{ url_for('importance') }}" class="importance-link">View each inputs' importance</a>
+        <a href="{{ url_for('model_metrics') }}" class="model-metrics-link">About the models accuracy</a>
+        <a href="{{ url_for('data_overview') }}" class="data-overview-link">Data overview</a>
+
+
+
+    </div>
+
+</body>
+</html>
